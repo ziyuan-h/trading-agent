@@ -1,0 +1,23 @@
+# Environment / credentials
+.env
+
+# State and logs (runtime output)
+state/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# macOS
+.DS_Store

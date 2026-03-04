@@ -1,0 +1,40 @@
+# Value-Averaging Bitcoin Trading Agent Configuration
+
+trading:
+  # Symbol to trade on Coinbase
+  product_id: "BTC-USD"
+  
+  # Daily target increment in USD (value-averaging increment per period)
+  daily_increment: 42.8
+  
+  # Frequency: "daily" - runs once per day
+  frequency: "daily"
+  
+  # Time to execute trade each day (24h format, local time)
+  execution_time: "09:00"
+  
+  # Minimum order size in USD (Coinbase minimum)
+  min_order_usd: 1.0
+  
+  # Maximum single trade size in USD (safety cap)
+  max_order_usd: 500.0
+
+coinbase:
+  # Set via environment variables: COINBASE_API_KEY, COINBASE_API_SECRET
+  # Or fill in here (not recommended for security)
+  api_key: ""
+  api_secret: ""
+  
+  # Use sandbox for testing (paper trading)
+  # Set to false for real trading
+  sandbox: true
+
+state:
+  # File to persist portfolio state (target value, actual value, etc.)
+  state_file: "state/portfolio_state.json"
+
+logging:
+  level: "INFO"
+  log_file: "logs/trading_agent.log"
+  max_bytes: 5242880   # 5 MB
+  backup_count: 5
